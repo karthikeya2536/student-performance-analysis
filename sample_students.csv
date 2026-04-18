@@ -1,0 +1,11 @@
+name,gender,hours_studied,attendance,previous_score,marks
+John Doe,Male,20.5,95.0,85,90
+Jane Smith,Female,15.0,88.0,78,82
+Alice Johnson,Female,10.0,75.0,60,
+Bob Brown,Male,5.0,50.0,45,
+Charlie Davis,Male,12.5,82.0,70,75
+Diana Evans,Female,18.0,92.0,82,88
+Edward Frank,Male,8.0,65.0,55,
+Fiona Green,Female,22.0,98.0,92,95
+George Harris,Male,2.0,30.0,40,
+Hannah Ivers,Female,14.0,85.0,75,80

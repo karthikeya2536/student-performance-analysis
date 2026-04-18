@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Performance Analysis | Home</title>
+    <link rel="stylesheet" href="{% static 'students/ui.css' %}">
+</head>
+
+<body>
+
+<!-- Background Video -->
+<video class="video-bg" autoplay muted loop>
+    <source src="{% static 'students/bg.mp4' %}" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <header class="hero">
+        <div class="hero-inner">
+            <h1 class="hero-title">Student Performance Analysis</h1>
+            <p class="hero-sub">Insightful ML-driven student performance analytics</p>
+            <div class="hero-ctas">
+                <a href="/admin/" class="btn primary">Admin Dashboard</a>
+                <a href="{% url 'upload' %}" class="btn ghost">Upload Data</a>
+            </div>
+            <p class="muted">Machine Learning • Django • DRF</p>
+        </div>
+    </header>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --color-primary: #1E40AF;
+  --color-secondary: #3B82F6;
+  --color-cta: #F59E0B;
+  --color-background: #F8FAFC;
+  --color-text: #1E3A8A;
+  --space-sm: .5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;font-family: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+
+/* Background Video */
+.video-bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.overlay{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6));z-index:-1}
+
+.container{min-height:100vh;Display:flex;justify-content:center;align-items:center;padding:1.25rem}
+
+@keyframes uipm-fadeInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.card{background:rgba(255,255,255,0.04);backdrop-filter:blur(8px);border-radius:12px;padding:1.5rem;box-shadow:var(--shadow-md);transition:all 180ms ease;animation:uipm-fadeInUp .7s ease}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+
+.title{font-family:'Fira Code', monospace;font-size:2rem;color:#fff;margin-bottom:.25rem}
+.subtitle{color:#cfd8dc;margin-bottom:.75rem}
+.description{color:#e6eef8;margin:1rem 0}
+
+.btn{display:inline-block;width:100%;padding:12px 18px;border-radius:10px;background:var(--color-cta);color:#fff;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;border:none;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(0,0,0,0.12)}
+
+.back{color:var(--color-secondary);text-decoration:none;font-weight:600}
+.back:hover{text-decoration:underline}
+
+.logout-button,.logout-btn{position:fixed;top:18px;right:18px;background:var(--color-secondary);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;z-index:1000}
+.logout-button:hover,.logout-btn:hover{background:var(--color-primary)}
+
+/* Tables */
+table{width:100%;border-collapse:separate;border-spacing:0;color:#dbeafe;font-size:0.95rem;margin-bottom:1rem}
+thead tr{background:rgba(255,255,255,0.03);color:#cfe8ff;font-weight:700}
+thead th{padding:12px}
+tbody tr{background:rgba(255,255,255,0.02);transition:background .2s ease}
+tbody tr:nth-child(odd){background:rgba(255,255,255,0.03)}
+tbody tr:hover{background:rgba(59,130,246,0.06)}
+td,th{padding:10px 12px}
+
+/* Forms & Inputs */
+.input, input[type="text"], select{padding:10px;border-radius:8px;border:1px solid rgba(226,232,240,0.6);background:transparent;color:#e6eef8}
+.input:focus, input:focus, select:focus{outline:none;box-shadow:0 0 0 3px rgba(30,64,175,0.12);border-color:var(--color-primary)}
+
+/* Dropzone */
+.dropzone{width:100%;padding:40px;border-radius:12px;border:2px dashed rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;color:#dbeafe}
+.dropzone.dragover{background:rgba(59,130,246,0.06);border-color:var(--color-secondary);color:var(--color-secondary)}
+
+/* Responsive */
+@media (max-width:900px){.card{padding:1rem}.title{font-size:1.6rem}}
+
+/* Utility */
+.muted{color:#9fb0d6}

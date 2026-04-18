@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Performance Analysis | Upload</title>
+    <link rel="stylesheet" href="{% static 'students/ui.css' %}">
+</head>
+
+<body>
+
+<!-- Background Video -->
+<video class="video-bg" autoplay muted loop>
+    <source src="{% static 'students/bg.mp4' %}" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <main class="upload-panel">
+        <div class="upload-card">
+            <h2>Upload Student Data</h2>
+            <p class="muted">Accepted: .xls .xlsx .csv — used to generate predictions</p>
+
+            <form method="post" enctype="multipart/form-data" id="uploadForm" novalidate>
+                {% csrf_token %}
+                <label for="fileInput" class="dropzone" id="dropzone">
+                    Drag & Drop your file here or click to select
+                </label>
+                <input type="file" id="fileInput" name="file" accept=".xls,.xlsx,.csv" required>
+
+                <div class="error-message" id="errorMessage"></div>
+
+                <div class="upload-actions">
+                    <button type="submit" class="btn primary">Upload & Process</button>
+                    <a href="/" class="btn ghost">Back Home</a>
+                </div>
+            </form>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+
+            <p class="muted" style="margin-top:18px">Built with Pandas, Scikit-Learn, Django, DRF</p>
+        </div>
+    </main>
+
+</div>
+
+<script>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const errorMessage = document.getElementById('errorMessage');
+    const allowedExtensions = ['xls', 'xlsx', 'csv'];
+    const defaultText = 'Drag & Drop your file here or click to select';
+
+    function updateDropzoneText(filename) {
+        dropzone.textContent = `Selected file:\n${filename}`;
+    }
+
+    function resetDropzoneText() {
+        dropzone.textContent = defaultText;
+    }
+
+    function validateFile(file) {
+        const fileName = file.name.toLowerCase();
+        return allowedExtensions.some(ext => fileName.endsWith('.' + ext));
+    }
+
+    // Highlight on drag over
+    dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+    });
+
+    // Remove highlight on drag leave
+    dropzone.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+    });
+
+    // Handle drop event
+    dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+
+        if (e.dataTransfer.files.length > 0) {
+            const file = e.dataTransfer.files[0];
+            if (!validateFile(file)) {
+                errorMessage.textContent = 'Error: Only Excel (.xls, .xlsx) or CSV files are allowed.';
+                resetDropzoneText();
+                fileInput.value = '';
+                return;
+            }
+
+            errorMessage.textContent = '';
+            fileInput.files = e.dataTransfer.files;
+            updateDropzoneText(file.name);
+        }
+    });
+
+    // Update dropzone text & validate when file selected via dialog
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            if (!validateFile(file)) {
+                errorMessage.textContent = 'Error: Only Excel (.xls, .xlsx) or CSV files are allowed.';
+                resetDropzoneText();
+                fileInput.value = '';
+                return;
+            }
+
+            errorMessage.textContent = '';
+            updateDropzoneText(file.name);
+        } else {
+            resetDropzoneText();
+            errorMessage.textContent = '';
+        }
+    });
+
+    // Prevent form submission if file invalid
+    document.getElementById('uploadForm').addEventListener('submit', (e) => {
+        if (!fileInput.files.length) {
+            errorMessage.textContent = 'Please select a file before uploading.';
+            e.preventDefault();
+            return;
+        }
+        const file = fileInput.files[0];
+        if (!validateFile(file)) {
+            errorMessage.textContent = 'Error: Only Excel (.xls, .xlsx) or CSV files are allowed.';
+            e.preventDefault();
+        }
+    });
+</script>
+
+</body>
+</html>
