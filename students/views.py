@@ -9,7 +9,6 @@ from django.db.models import Avg, Count, Q
 from django.db import transaction
 from .models import Student
 from .serializers import StudentSerializer
-from .ml import train_and_predict
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 from rest_framework.decorators import api_view, permission_classes
@@ -192,6 +191,8 @@ class StudentViewSet(viewsets.ModelViewSet):
         serializer.is_valid(raise_exception=True)
         student = serializer.save()
 
+        # Import and run training lazily to avoid heavy imports at module import time
+        from .ml import train_and_predict
         train_and_predict()
         student.refresh_from_db()
 
@@ -201,10 +202,12 @@ class StudentViewSet(viewsets.ModelViewSet):
 
     def perform_update(self, serializer):
         serializer.save()
+        from .ml import train_and_predict
         train_and_predict()
 
     def perform_destroy(self, instance):
         super().perform_destroy(instance)
+        from .ml import train_and_predict
         train_and_predict()
 
 @method_decorator(csrf_exempt, name='dispatch')
@@ -324,7 +327,8 @@ class UploadExcelFile(APIView):
             with transaction.atomic():
                 Student.objects.bulk_create(students_to_create)
 
-            # ML Training and prediction
+            # ML Training and prediction (lazy import)
+            from .ml import train_and_predict
             train_and_predict()
 
             return Response({
