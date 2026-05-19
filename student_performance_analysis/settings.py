@@ -138,6 +138,10 @@ EDUPREDICT_REQUIRE_AUTH_FOR_WRITE = os.getenv(
 ).lower() in ('1', 'true', 'yes', 'on')
 
 EDUPREDICT_MAX_UPLOAD_ROWS = int(os.getenv('EDUPREDICT_MAX_UPLOAD_ROWS', '5000'))
+EDUPREDICT_ALLOW_REPLACE_UPLOAD = os.getenv(
+    'EDUPREDICT_ALLOW_REPLACE_UPLOAD',
+    'false',
+).lower() in ('1', 'true', 'yes', 'on')
 
 CORS_ALLOWED_ORIGINS = _env_list(
     'DJANGO_CORS_ALLOWED_ORIGINS',

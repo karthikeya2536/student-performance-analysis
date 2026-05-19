@@ -282,6 +282,20 @@ class UploadExcelFile(APIView):
                     },
                     status=status.HTTP_400_BAD_REQUEST,
                 )
+
+            replace_upload = str(request.query_params.get('replace', 'false')).lower() in (
+                '1', 'true', 'yes', 'on'
+            )
+            if replace_upload and not getattr(
+                settings, 'EDUPREDICT_ALLOW_REPLACE_UPLOAD', False
+            ):
+                return Response(
+                    {
+                        'error': 'Replace upload is disabled',
+                        'details': 'Set EDUPREDICT_ALLOW_REPLACE_UPLOAD=true to enable',
+                    },
+                    status=status.HTTP_403_FORBIDDEN,
+                )
             
             def to_scalar(value):
                 if hasattr(value, 'item'):
@@ -325,6 +339,8 @@ class UploadExcelFile(APIView):
                 )
             
             with transaction.atomic():
+                if replace_upload:
+                    Student.objects.all().delete()
                 Student.objects.bulk_create(students_to_create)
 
             # ML Training and prediction (lazy import)
