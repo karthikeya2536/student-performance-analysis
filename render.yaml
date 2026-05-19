@@ -1,0 +1,40 @@
+# Render manifest for deploying the Django backend and a Postgres service.
+# Replace placeholders (names, repo, branch) before using. This file can be
+# used by Render's Dashboard when creating a new service or via the Render API.
+
+version: 0.1
+
+services:
+  - type: web
+    name: student-backend
+    env: docker
+    repo: "https://github.com/<your-username>/<your-repo>"
+    branch: "main"
+    buildCommand: ""
+    startCommand: "./entrypoint.sh"
+    plan: free
+    pullRequestPreviews: false
+    envVars:
+      - key: DJANGO_DEBUG
+        value: 'false'
+      - key: DJANGO_SECRET_KEY
+        # leave blank or set via Render dashboard / secrets
+        value: ''
+      - key: DATABASE_URL
+        value: ''
+      - key: DJANGO_ALLOWED_HOSTS
+        value: 'student-backend.onrender.com'
+      - key: DJANGO_CORS_ALLOWED_ORIGINS
+        value: ''
+
+databases:
+  - type: postgres
+    name: student-db
+    plan: free
+    region: oreg (replace with a supported region)
+
+# Notes:
+# - After adding this manifest to your GitHub repo, create the service in Render
+#   and Render will use this manifest to create the web service and Postgres DB.
+# - Fill the `repo` and `branch` values, then set `DATABASE_URL` and `DJANGO_SECRET_KEY`
+#   in the Render Dashboard or via the Render CLI after the Postgres service is provisioned.

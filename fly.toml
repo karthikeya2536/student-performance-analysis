@@ -1,0 +1,12 @@
+[app]
+  # replace with your app name after `flyctl apps create`
+  app = "student-performance-analysis"
+
+[build]
+  image = ""
+
+[env]
+  PORT = "8080"
+
+[experimental]
+  cmd = ["/bin/sh", "./entrypoint.sh"]
