@@ -100,6 +100,9 @@ def _build_preprocessor():
 
 
 def _build_pipeline(estimator):
+    # Lazy import to keep startup light
+    from sklearn.pipeline import Pipeline
+
     return Pipeline(
         [
             ('preprocess', _build_preprocessor()),
