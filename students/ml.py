@@ -1,12 +1,8 @@
 import numpy as np
 import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
-from sklearn.impute import SimpleImputer
-from sklearn.linear_model import Ridge
-from sklearn.model_selection import KFold, cross_val_score
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+# Heavy ML libraries are imported lazily inside functions to avoid high memory
+# usage during application startup (prevents worker OOMs on constrained hosts).
 
 from .models import Student
 
@@ -76,6 +72,12 @@ def _build_feature_rows(students):
 
 
 def _build_preprocessor():
+    # Lazy imports
+    from sklearn.compose import ColumnTransformer
+    from sklearn.impute import SimpleImputer
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
     numeric_transformer = Pipeline(
         [
             ('imputer', SimpleImputer(strategy='median', keep_empty_features=True)),
@@ -107,6 +109,11 @@ def _build_pipeline(estimator):
 
 
 def _fit_best_model(X, y):
+    # Lazy imports for heavy sklearn modules
+    from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+    from sklearn.linear_model import Ridge
+    from sklearn.model_selection import KFold, cross_val_score
+
     candidates = {
         'ridge': Ridge(alpha=1.0),
         'gradient_boosting': GradientBoostingRegressor(random_state=42),
