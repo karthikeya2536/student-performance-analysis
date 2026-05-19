@@ -1,3 +1,21 @@
+services:
+  - type: web
+    name: student-performance-analysis
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash ./entrypoint.sh
+    env:
+      - key: WEB_CONCURRENCY
+        value: "1"
+
+jobs:
+  - type: run
+    name: post-deploy
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash ./scripts/run_postdeploy.sh
+    # This job can be run manually from the Render dashboard after deploy
 # Render manifest for deploying the Django backend and a Postgres service.
 # Replace placeholders (names, repo, branch) before using. This file can be
 # used by Render's Dashboard when creating a new service or via the Render API.
